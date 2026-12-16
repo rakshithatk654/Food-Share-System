@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+ <head>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width,initial-scale=1" name="viewport"/>
+  <title>
+   Food Share System | Donor &amp; Receiver Portals
+  </title>
+  <link href="/FoodShare/styles.css" rel="stylesheet"/>
+  <meta content="Food Share System connects food donors and receivers through donation, requests, communication and tracking." name="description"/>
+ </head>
+ <body>
+  <header>
+   <h1>
+    🌱 Food Share System
+   </h1>
+   <p>
+    Good Food Deserves a Second Chance
+   </p>
+   <p>
+    Don't Waste Food, Share Hope!
+   </p>
+  </header>
+  <section class="active" id="portalHome">
+   <h2 style="text-align:center">
+    Welcome to Food Share System
+   </h2>
+   <p style="text-align:center">
+    Choose your portal to continue.
+   </p>
+   <div class="grid" style="justify-items:center">
+    <div class="card portal-card" onclick="showLogin('Donor')">
+     <h2>
+      🍱 Donor Portal
+     </h2>
+     <p>
+      Donate food, manage requests, communicate with receivers and track deliveries.
+     </p>
+     <button>
+      Enter Donor Portal
+     </button>
+    </div>
+    <div class="card portal-card" onclick="showLogin('Receiver')">
+     <h2>
+      🤝 Receiver Portal
+     </h2>
+     <p>
+      Find available food, request donations, communicate with donors and track requests.
+     </p>
+     <button>
+      Enter Receiver Portal
+     </button>
+    </div>
+   </div>
+  </section>
+  <section id="login">
+   <div class="card">
+    <h2 id="loginTitle">
+     Enter Portal
+    </h2>
+    <label id="loginLabel">
+     Your name
+    </label>
+    <input id="portalName" placeholder="Enter your full name"/>
+    <button onclick="enterPortal()">
+     Continue
+    </button>
+    <button class="secondary" onclick="goHome()">
+     Back
+    </button>
+    <p class="muted">
+     Use the same name each time to view your portal activity. This prototype does not yet have password-based accounts.
+    </p>
+   </div>
+  </section>
+  <div class="hidden" id="portalArea">
+   <div class="portal-nav">
+    <strong id="portalWelcome" style="align-self:center">
+    </strong>
+    <button class="secondary" onclick="goHome()">
+     Switch Portal / Logout
+    </button>
+   </div>
+   <nav class="hidden" id="donorNav">
+    <button onclick="showPage('donate')">
+     Donate Food
+    </button>
+    <button onclick="showPage('donorDashboard')">
+     My Requests Dashboard
+    </button>
+    <button onclick="showPage('donorTracking')">
+     My Tracking
+    </button>
+    <button onclick="showPage('donorHistory')">
+     My History
+    </button>
+    <button onclick="showPage('communication')">
+     Messages
+    </button>
+    <button onclick="showPage('safety')">
+     Food Safety
+    </button>
+   </nav>
+   <nav class="hidden" id="receiverNav">
+    <button onclick="showPage('find')">
+     Find Food
+    </button>
+    <button onclick="showPage('receiverTracking')">
+     My Tracking
+    </button>
+    <button onclick="showPage('receiverHistory')">
+     My History
+    </button>
+    <button onclick="showPage('communication')">
+     Messages
+    </button>
+    <button onclick="showPage('safety')">
+     Food Safety
+    </button>
+   </nav>
+   <section id="donate">
+    <h2>
+     🍱 Donate Food
+    </h2>
+    <form id="donateForm">
+     <label>
+      Donor Name
+     </label>
+     <input id="donor" required=""/>
+     <label>
+      Donor Contact Number
+     </label>
+     <input id="donorPhone" required="" type="tel"/>
+     <label>
+      Food Name
+     </label>
+     <input id="food" placeholder="Vegetable Pulao" required=""/>
+     <label>
+      Available Quantity
+     </label>
+     <input id="quantity" placeholder="10 boxes" required=""/>
+     <label>
+      Food Category
+     </label>
+     <select id="category" required="">
+      <option value="">
+       Select category
+      </option>
+      <option>
+       Cooked Food
+      </option>
+      <option>
+       Bakery
+      </option>
+      <option>
+       Fruits
+      </option>
+      <option>
+       Vegetables
+      </option>
+      <option>
+       Packaged Food
+      </option>
+     </select>
+     <label>
+      Pickup Location
+     </label>
+     <input id="location" required=""/>
+     <label>
+      Food Ingredients (include allergens)
+     </label>
+     <textarea id="ingredients" required=""></textarea>
+     <label>
+      Available Until
+     </label>
+     <input id="deadline" required="" type="date"/>
+     <button class="btn">
+      Submit Donation
+     </button>
+     <p id="donateMessage">
+     </p>
+    </form>
+   </section>
+   <section id="donorDashboard">
+    <h2>
+     📊 Donor Dashboard
+    </h2>
+    <p>
+     Requests for your donations appear here. Accepting a request automatically deducts the requested quantity.
+    </p>
+    <button class="btn" onclick="loadDonorRequests()">
+     Refresh My Requests
+    </button>
+    <div id="donorRequestList">
+    </div>
+   </section>
+   <section id="donorTracking">
+    <h2>
+     🚚 Donor Tracking
+    </h2>
+    <p>
+     View the receiver details and update pickup and delivery status for accepted requests.
+    </p>
+    <button class="btn" onclick="loadTracking('Donor')">
+     Refresh Tracking
+    </button>
+    <div id="donorTrackingList">
+    </div>
+   </section>
+   <section id="find">
+    <h2>
+     🔎 Find Available Food
+    </h2>
+    <button class="btn" onclick="loadFoods()">
+     Refresh Food List
+    </button>
+    <div id="foodList">
+    </div>
+   </section>
+   <section id="receiverTracking">
+    <h2>
+     📦 Receiver Tracking
+    </h2>
+    <p>
+     Track your food requests and cancel before pickup.
+    </p>
+    <button class="btn" onclick="loadTracking('Receiver')">
+     Refresh Tracking
+    </button>
+    <div id="receiverTrackingList">
+    </div>
+   </section>
+   <section id="donorHistory">
+    <h2>
+     🕘 Donor History
+    </h2>
+    <button class="btn" onclick="loadHistory('Donor')">
+     Refresh History
+    </button>
+    <div id="donorHistoryList">
+    </div>
+   </section>
+   <section id="receiverHistory">
+    <h2>
+     🕘 Receiver History
+    </h2>
+    <button class="btn" onclick="loadHistory('Receiver')">
+     Refresh History
+    </button>
+    <div id="receiverHistoryList">
+    </div>
+   </section>
+   <section id="communication">
+    <h2>
+     💬 Messages
+    </h2>
+    <form id="messageForm">
+     <label>
+      Conversation
+     </label>
+     <select id="messageRequestId" required="">
+     </select>
+     <label>
+      Message
+     </label>
+     <textarea id="messageText" required=""></textarea>
+     <button class="btn">
+      Send Message
+     </button>
+     <p id="messageStatus">
+     </p>
+    </form>
+    <button class="btn" onclick="loadMessages()">
+     Refresh Messages
+    </button>
+    <div id="messageList">
+    </div>
+   </section>
+   <section id="safety">
+    <h2>
+     🥗 Food Safety Guidelines
+    </h2>
+    <div class="card">
+     <p>
+      Donate only safe, fresh food. Clearly list ingredients and allergens, use clean food-safe packaging, and coordinate timely collection.
+     </p>
+    </div>
+   </section>
+  </div>
+  <footer>
+   &copy; 2026 Food Share System | Don&rsquo;t Waste Food, Share Hope!
+  </footer>
+  <script defer="True" src="/FoodShare/app.js">
+  </script>
+ </body>
+</html>
