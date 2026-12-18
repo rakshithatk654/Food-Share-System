@@ -3,4 +3,4 @@ WORKDIR /app
 COPY . .
 RUN javac *.java
 EXPOSE 10000
-CMD ["java", "FoodShareServer"]
+CMD ["sh","-c","java FoodShareServer"]
